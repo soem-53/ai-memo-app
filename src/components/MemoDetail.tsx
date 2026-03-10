@@ -1,8 +1,28 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import MDEditor from '@uiw/react-md-editor'
+import dynamic from 'next/dynamic'
 import { Memo, MEMO_CATEGORIES } from '@/types/memo'
+
+const MemoMarkdown = dynamic(
+  () =>
+    import('@uiw/react-md-editor').then(mod => {
+      const Markdown = mod.default.Markdown
+
+      return function MemoMarkdownPreview({
+        source,
+        className,
+      }: {
+        source: string
+        className?: string
+      }) {
+        return <Markdown source={source} className={className} />
+      }
+    }),
+  {
+    ssr: false,
+  }
+)
 
 interface MemoDetailProps {
   memo: Memo | null
@@ -298,10 +318,7 @@ export default function MemoDetail({
           </section>
 
           <div data-color-mode="light" className="rounded-lg">
-            <MDEditor.Markdown
-              source={memo.content}
-              className="!bg-transparent"
-            />
+            <MemoMarkdown source={memo.content} className="!bg-transparent" />
           </div>
 
           {memo.tags.length > 0 && (
