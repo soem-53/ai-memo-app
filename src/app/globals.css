@@ -1,0 +1,93 @@
+@import 'tailwindcss';
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Custom utilities */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Markdown preview/viewer list fixes */
+.wmde-markdown ul,
+.wmde-markdown ol,
+.w-md-editor-preview .wmde-markdown ul,
+.w-md-editor-preview .wmde-markdown ol {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding-left: 1.5rem;
+}
+
+.wmde-markdown ul,
+.w-md-editor-preview .wmde-markdown ul {
+  list-style-type: disc;
+}
+
+.wmde-markdown ol,
+.w-md-editor-preview .wmde-markdown ol {
+  list-style-type: decimal;
+}
+
+.wmde-markdown li,
+.w-md-editor-preview .wmde-markdown li {
+  display: list-item;
+  margin: 0.25rem 0;
+}
+
+.wmde-markdown ul ul,
+.w-md-editor-preview .wmde-markdown ul ul {
+  list-style-type: circle;
+}
+
+.wmde-markdown ul ul ul,
+.w-md-editor-preview .wmde-markdown ul ul ul {
+  list-style-type: square;
+}
+
+.wmde-markdown ol ol,
+.w-md-editor-preview .wmde-markdown ol ol,
+.wmde-markdown ul ol,
+.w-md-editor-preview .wmde-markdown ul ol {
+  list-style-type: lower-roman;
+}
+
+.wmde-markdown ol ol ol,
+.w-md-editor-preview .wmde-markdown ol ol ol,
+.wmde-markdown ul ol ol,
+.w-md-editor-preview .wmde-markdown ul ol ol,
+.wmde-markdown ol ul ol,
+.w-md-editor-preview .wmde-markdown ol ul ol {
+  list-style-type: lower-alpha;
+}
